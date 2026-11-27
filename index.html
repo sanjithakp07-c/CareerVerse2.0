@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CareerVerse — Explore. Experience. Evolve.</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    :root{--bg:#090b16;--panel:#111528;--panel2:#171c33;--line:#282e49;--text:#f4f5ff;--muted:#9ba3c2;--purple:#9b7bff;--cyan:#54e2e0;--pink:#ff7fc5;--green:#6ce3ad;--yellow:#ffd477}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29204e 0,transparent 35%),radial-gradient(ellipse at -10% 40%,#122b42 0,transparent 30%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .shell{display:flex;min-height:100vh}
+    .sidebar{width:250px;padding:25px 16px;border-right:1px solid var(--line);background:#0b0e1beF;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
+    .brand{font:700 23px 'Space Grotesk';letter-spacing:-1px;padding:5px 12px 30px}
+    .brand span{color:var(--cyan)}
+    .brand small{display:block;font:11px 'DM Sans';color:var(--muted);letter-spacing:2px;margin-top:4px}
+    .navlabel{font-size:10px;color:#727b9e;letter-spacing:1.8px;padding:12px}
+    .nav button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:0;color:#aeb5d0;background:transparent;padding:12px;border-radius:12px;margin:3px 0;font-size:13px}
+    .nav button:hover,.nav button.active{background:linear-gradient(100deg,#29224c,#172c43);color:white}
+    .nav button.active{box-shadow:inset 3px 0 var(--cyan)}
+    .nav .ico{width:22px;text-align:center;font-size:17px}
+    .sidebottom{margin-top:auto;padding:14px;background:#141a2c;border:1px solid var(--line);border-radius:15px;font-size:12px;color:var(--muted);line-height:1.6}
+    .sidebottom b{color:var(--cyan)}
+    main{margin-left:250px;width:calc(100% - 250px);padding:28px clamp(18px,4vw,55px) 60px;max-width:1600px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+    .crumb{font-size:12px;color:var(--muted)}
+    .profile{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+    .avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#090b16;font-weight:800}
+    .page{display:none;animation:fade .3s ease}
+    .page.active{display:block}
+    @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    h1,h2,h3,h4{font-family:'Space Grotesk';margin:0}
+    h1{font-size:clamp(30px,4vw,47px);letter-spacing:-1.8px;line-height:1.1}
+    h2{font-size:25px;letter-spacing:-.7px}
+    h3{font-size:17px}
+    .gradient{background:linear-gradient(90deg,#b69aff,#58e8e2);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .sub{color:var(--muted);line-height:1.7;font-size:14px;margin:12px 0 0}
+    .eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:700;margin-bottom:13px}
+    .hero{padding:30px 0 27px;display:flex;justify-content:space-between;gap:25px;align-items:center}
+    .hero-art{width:190px;height:170px;flex:none;border-radius:30px;background:radial-gradient(circle at 50% 45%,#4b3c88,#1a2444 55%,#111528);display:grid;place-items:center;font-size:74px;box-shadow:0 0 65px #7d61ff24;border:1px solid #51477a}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{background:linear-gradient(145deg,#151a30,#101426);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+    .card:hover{border-color:#55517f}
+    .span-3{grid-column:span 3}
+    .span-4{grid-column:span 4}
+    .span-5{grid-column:span 5}
+    .span-6{grid-column:span 6}
+    .span-7{grid-column:span 7}
+    .span-8{grid-column:span 8}
+    .span-12{grid-column:span 12}
+    .stat{font:700 27px 'Space Grotesk';margin:13px 0 4px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.6}
+    .tag{display:inline-flex;padding:5px 9px;border-radius:20px;background:#272343;color:#c7baff;font-size:10px;margin:3px 3px 3px 0}
+    .btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#9274ff,#5b9ff5);color:white;font-weight:700;font-size:12px;box-shadow:0 6px 20px #8065ff24}
+    .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .btn.secondary{background:#202742;color:#dce1ff;border:1px solid #343c5c;box-shadow:none}
+    .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:#cbd1e8}
+    .btn.small{padding:8px 11px;font-size:11px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+    .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 14px}
+    .sectionhead p{margin:5px 0 0;color:var(--muted);font-size:12px}
+    .feature{display:flex;gap:14px;align-items:flex-start}
+    .featureicon{width:43px;height:43px;display:grid;place-items:center;background:#292448;border-radius:13px;font-size:21px;flex:none}
+    .feature p{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 0}
+    .career-card{position:relative;overflow:hidden}
+    .career-card:after{content:'';position:absolute;width:100px;height:100px;border-radius:50%;background:#9176ff18;right:-35px;top:-40px}
+    .career-card .emoji{font-size:27px;margin-bottom:14px}
+    .career-card h3{margin-bottom:7px}
+    .career-card .muted{min-height:39px}
+    .progress{height:7px;border-radius:9px;background:#292f49;overflow:hidden;margin:10px 0}
+    .progress i{height:100%;display:block;border-radius:9px;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+    .field{margin:13px 0}
+    .field label{display:block;font-size:12px;color:#c6cce2;margin-bottom:7px}
+    .field input,.field select{width:100%;background:#0d1222;border:1px solid #303754;border-radius:10px;color:white;padding:11px 12px;outline:none}
+    .field input:focus,.field select:focus{border-color:var(--cyan)}
+    .choices{display:flex;flex-wrap:wrap;gap:8px}
+    .choice{border:1px solid #343b5c;background:#11172a;color:#bfc7e2;padding:9px 12px;border-radius:10px;font-size:12px}
+    .choice.selected{border-color:var(--cyan);background:#16333a;color:#8ff4ed}
+    .result{border:1px solid #454078;background:linear-gradient(120deg,#211d43,#142c3b);border-radius:15px;padding:17px;margin-top:15px}
+    .result h3{margin-bottom:7px}
+    .result p{font-size:12px;color:#c2c9df;line-height:1.6}
+    .barrow{display:grid;grid-template-columns:110px 1fr 35px;gap:10px;align-items:center;font-size:11px;color:#c1c8e0;margin:12px 0}
+    .bar{height:8px;border-radius:8px;background:#292f49;overflow:hidden}
+    .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan));border-radius:8px}
+    .timeline{border-left:1px solid #555080;margin:14px 0 0 9px;padding-left:22px}
+    .step{position:relative;padding:0 0 20px}
+    .step:before{content:'';position:absolute;left:-28px;top:3px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px #203744}
+    .step p{font-size:12px;color:var(--muted);line-height:1.5;margin:5px 0}
+    .trial-option{border:1px solid #353b5c;background:#11172a;color:#dce2f6;border-radius:12px;padding:12px;text-align:left;width:100%;margin:6px 0;font-size:12px}
+    .trial-option:hover{border-color:var(--cyan);background:#162a36}
+    .notice{font-size:11px;color:#8f98b8;line-height:1.6;padding:12px;border-radius:12px;background:#12192a;border:1px solid var(--line);margin-top:14px}
+    .empty{text-align:center;padding:35px 15px;color:var(--muted)}
+    .empty div{font-size:35px;margin-bottom:12px}
+    .toast{position:fixed;bottom:22px;right:22px;background:#1b2940;border:1px solid #4b6b80;padding:13px 17px;border-radius:12px;color:white;font-size:12px;z-index:20;display:none}
+    .mobilehead{display:none}
+    @media(max-width:950px){.sidebar{width:215px}main{margin-left:215px;width:calc(100% - 215px)}.span-3{grid-column:span 6}.span-4{grid-column:span 6}}
+    @media(max-width:650px){.sidebar{position:fixed;inset:auto 0 0;width:100%;height:68px;padding:5px 8px;border-right:0;border-top:1px solid var(--line);background:#0b0e1bf2}.brand,.navlabel,.sidebottom{display:none}.nav{display:flex;justify-around:space-around}.nav button{display:flex;flex-direction:column;gap:2px;padding:7px 3px;margin:0;width:16.6%;font-size:9px;text-align:center}.nav .ico{font-size:17px}.nav button.active{box-shadow:inset 0 2px var(--cyan)}main{margin:0;width:100%;padding:17px 15px 90px}.topbar{margin-bottom:17px}.hero{padding:15px 0 22px}.hero-art{width:90px;height:90px;font-size:43px;border-radius:20px}.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.sectionhead{margin-top:23px}.profile span{display:none}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">career<span>verse</span><small>EXPLORE · EXPERIENCE · EVOLVE</small></div>
+      <div class="navlabel">YOUR WORKSPACE</div>
+      <nav class="nav">
+        <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+        <button data-page="trial"><span class="ico">◈</span>Trial Room</button>
+        <button data-page="simulator"><span class="ico">✧</span>Simulator</button>
+        <button data-page="pathways"><span class="ico">⌘</span>Pathways</button>
+        <button data-page="skills"><span class="ico">▥</span>Skill Analysis</button>
+        <button data-page="roadmap"><span class="ico">◷</span>Smart Roadmap</button>
+        <button data-page="saved"><span class="ico">♡</span>Saved & Progress</button>
+      </nav>
+      <div class="sidebottom">✨ Your future isn't fixed.<br><b>Explore every possibility.</b><br><span id="sideCount">0 careers saved</span></div>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div class="crumb">CAREERVERSE <span style="color:#505879">/</span> <span id="crumb">Overview</span></div>
+        <div class="profile"><span id="welcomeName">Your career journey</span><div class="avatar" id="avatar">CV</div></div>
+      </div>
+
+      <!-- HOME PAGE -->
+      <section class="page active" id="home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">✦ YOUR FUTURE STARTS HERE</div>
+            <h1>Discover the career<br>that <span class="gradient">fits your universe.</span></h1>
+            <p class="sub">Explore professions, test your potential and turn your curiosity into a career plan — one discovery at a time.</p>
+            <div class="actions">
+              <button class="btn" onclick="go('trial')">Enter Career Trial Room ↗</button>
+              <button class="btn secondary" onclick="go('simulator')">Explore my future</button>
+            </div>
+          </div>
+          <div class="hero-art">🚀</div>
+        </div>
+        <div class="grid">
+          <div class="card span-3"><div class="muted">CAREERS EXPLORED</div><div class="stat" id="statExplored">0</div><div class="muted">Your discoveries</div></div>
+          <div class="card span-3"><div class="muted">TRIALS COMPLETED</div><div class="stat" id="statTrials">0</div><div class="muted">Experiences completed</div></div>
+          <div class="card span-3"><div class="muted">CAREERS SAVED</div><div class="stat" id="statSaved">0</div><div class="muted">On your shortlist</div></div>
+          <div class="card span-3"><div class="muted">ROADMAP PROGRESS</div><div class="stat" id="statProgress">0%</div><div class="muted">Milestones completed</div></div>
+        </div>
+        <div class="sectionhead"><div><h2>Choose your next discovery</h2><p>Six tools to help you make a more informed decision.</p></div></div>
+        <div class="grid">
+          <div class="card span-4 feature"><div class="featureicon">🎮</div><div><h3>Career Trial Room</h3><p>Step into realistic work scenarios and test your decisions.</p><button class="btn ghost small" onclick="go('trial')">Try a career →</button></div></div>
+          <div class="card span-4 feature"><div class="featureicon">🔮</div><div><h3>Career Simulator</h3><p>Explore different futures based on your interests and choices.</p><button class="btn ghost small" onclick="go('simulator')">Simulate →</button></div></div>
+          <div class="card span-4 feature"><div class="featureicon">🌌</div><div><h3>Future Pathways</h3><p>Discover multiple routes to your dream profession.</p><button class="btn ghost small" onclick="go('pathways')">View pathways →</button></div></div>
+          <div class="card span-4 feature"><div class="featureicon">🧠</div><div><h3>Skill Gap Analysis</h3><p>Understand your strengths and skills to build next.</p><button class="btn ghost small" onclick="go('skills')">Analyse skills →</button></div></div>
+          <div class="card span-4 feature"><div class="featureicon">🗺️</div><div><h3>Smart Roadmap</h3><p>Turn your career goal into manageable milestones.</p><button class="btn ghost small" onclick="go('roadmap')">Build roadmap →</button></div></div>
+          <div class="card span-4 feature"><div class="featureicon">📌</div><div><h3>Saved & Progress</h3><p>Keep track of your discoveries and completed activities.</p><button class="btn ghost small" onclick="go('saved')">View progress →</button></div></div>
+        </div>
+        <div class="sectionhead"><div><h2>Popular career universes</h2><p>Start exploring a field that sparks your curiosity.</p></div></div>
+        <div class="grid" id="homeCareers"></div>
+      </section>
+
+      <!-- TRIAL ROOM PAGE -->
+      <section class="page" id="trial">
+        <div class="eyebrow">01 / EXPERIENCE BEFORE YOU DECIDE</div>
+        <h1>Career <span class="gradient">Trial Room.</span></h1>
+        <p class="sub">Choose a profession, enter a workplace scenario and make decisions just like a professional. Your results are for exploration, not a test of your worth.</p>
+
+        <!-- Dynamic Profession Generator Widget -->
+        <div class="card" style="margin-top:22px;margin-bottom:18px">
+          <div class="eyebrow">INFINITE CATALOG · ADD OR GENERATE ANY ROLE</div>
+          <h3>Explore any profession in the universe</h3>
+          <p class="muted">Type any job title (e.g., <em>Game Designer, Marine Biologist, Architect, Financial Analyst</em>) to add it instantly or auto-generate a starter profile.</p>
+          <div class="grid" style="margin-top:10px">
+            <div class="span-5">
+              <div class="field" style="margin:0">
+                <label>Profession title</label>
+                <input id="customRoleTitle" placeholder="e.g., Robotics Engineer or Film Editor">
+              </div>
+            </div>
+            <div class="span-4">
+              <div class="field" style="margin:0">
+                <label>Field / category</label>
+                <select id="customRoleField">
+                  <option>Technology</option>
+                  <option>Design</option>
+                  <option>Healthcare</option>
+                  <option>Business</option>
+                  <option>Engineering</option>
+                  <option>Media</option>
+                  <option>Science & Research</option>
+                  <option>Finance & Law</option>
+                </select>
+              </div>
+            </div>
+            <div class="span-3" style="display:flex;align-items:flex-end;gap:8px">
+              <button class="btn small" onclick="addCustomProfession()">+ Add role</button>
+              <button class="btn secondary small" onclick="generateRandomProfession()">✦ Random</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sectionhead"><div><h2>Select your career experience</h2><p>Each trial contains a mini real-world challenge.</p></div></div>
+        <div class="grid" id="trialCards"></div>
+        <div id="trialStage" class="card" style="margin-top:18px;display:none"></div>
+      </section>
+
+      <!-- SIMULATOR PAGE -->
+      <section class="page" id="simulator">
+        <div class="eyebrow">02 / EXPLORE THE POSSIBILITIES</div>
+        <h1>Career <span class="gradient">Simulator.</span></h1>
+        <p class="sub">Build a profile and explore career directions that may suit your interests, strengths and priorities.</p>
+        <div class="grid" style="margin-top:22px">
+          <div class="card span-5">
+            <h3>Build your explorer profile</h3>
+            <div class="field"><label>Your name (optional)</label><input id="simName" placeholder="What should we call you?"></div>
+            <div class="field"><label>Current education</label><select id="education"><option>High school</option><option>PUC / 12th</option><option>Diploma</option><option>Undergraduate</option><option>Graduate</option><option>Postgraduate</option></select></div>
+            <div class="field"><label>What interests you? (Choose up to 3)</label><div class="choices" id="interestChoices"></div></div>
+            <div class="field"><label>What matters most to you?</label><select id="priority"><option>Creativity</option><option>High earning potential</option><option>Job stability</option><option>Helping people</option><option>Flexibility</option><option>Research and innovation</option></select></div>
+            <div class="field"><label>Preferred work style</label><select id="workstyle"><option>Collaborative team</option><option>Independent work</option><option>Mix of both</option><option>People-facing</option><option>Hands-on practical work</option></select></div>
+            <button class="btn" onclick="simulate()">Generate my career universe ✦</button>
+          </div>
+          <div class="card span-7">
+            <div class="eyebrow">YOUR SIMULATION SPACE</div>
+            <div id="simResults">
+              <div class="empty"><div>🔭</div><h3>Your possibilities are waiting.</h3><p>Complete your explorer profile and generate your first career simulation.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PATHWAYS PAGE -->
+      <section class="page" id="pathways">
+        <div class="eyebrow">03 / MANY ROUTES. ONE AMBITION.</div>
+        <h1>Future Career <span class="gradient">Pathways.</span></h1>
+        <p class="sub">A career is rarely a straight line. Explore different routes, from direct entry to higher studies and career transitions.</p>
+        <div class="card" style="margin-top:22px">
+          <div class="field"><label>Select a career to explore</label><select id="pathCareer"></select></div>
+          <div class="field"><label>Choose your preferred route</label><div class="choices" id="routeChoices"></div></div>
+          <button class="btn" onclick="buildPath()">Map my pathway →</button>
+          <div id="pathResult"></div>
+        </div>
+      </section>
+
+      <!-- SKILL ANALYSIS PAGE -->
+      <section class="page" id="skills">
+        <div class="eyebrow">04 / KNOW YOUR STRENGTHS</div>
+        <h1>Skill Gap <span class="gradient">Analysis.</span></h1>
+        <p class="sub">Rate your current confidence in key skills. Compare your self-assessment with a career's typical skill requirements.</p>
+        <div class="grid" style="margin-top:22px">
+          <div class="card span-5">
+            <h3>Your skill profile</h3>
+            <div class="field"><label>Target career</label><select id="skillCareer"></select></div>
+            <div id="skillInputs"></div>
+            <button class="btn" onclick="analyseSkills()">Analyse my skill gaps ✦</button>
+          </div>
+          <div class="card span-7">
+            <div id="skillResult">
+              <div class="empty"><div>🧩</div><h3>Your strengths tell a story.</h3><p>Choose a career, rate your skills and reveal your personalized analysis.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMART ROADMAP PAGE -->
+      <section class="page" id="roadmap">
+        <div class="eyebrow">05 / TURN AMBITION INTO ACTION</div>
+        <h1>Smart <span class="gradient">Roadmap.</span></h1>
+        <p class="sub">Create a practical starter plan with learning milestones, projects and portfolio goals.</p>
+        <div class="card" style="margin-top:22px">
+          <div class="grid">
+            <div class="span-6"><div class="field"><label>Career goal</label><select id="roadCareer"></select></div></div>
+            <div class="span-6"><div class="field"><label>Time you can dedicate each week</label><select id="roadHours"><option>2–4 hours</option><option>5–7 hours</option><option>8–10 hours</option><option>10+ hours</option></select></div></div>
+          </div>
+          <button class="btn" onclick="makeRoadmap()">Generate my roadmap ✦</button>
+          <div id="roadResult"></div>
+        </div>
+      </section>
+
+      <!-- SAVED & PROGRESS PAGE -->
+      <section class="page" id="saved">
+        <div class="eyebrow">06 / YOUR JOURNEY, IN ONE PLACE</div>
+        <h1>Saved & <span class="gradient">Progress.</span></h1>
+        <p class="sub">Your saved careers, completed trials and learning milestones stay here on this device.</p>
+        <div class="grid" style="margin-top:22px">
+          <div class="card span-4"><div class="muted">CAREERS SAVED</div><div class="stat" id="savedCount">0</div></div>
+          <div class="card span-4"><div class="muted">TRIALS COMPLETED</div><div class="stat" id="trialCount">0</div></div>
+          <div class="card span-4"><div class="muted">MILESTONES DONE</div><div class="stat" id="mileCount">0</div></div>
+          <div class="card span-6"><h3>♡ Your saved careers</h3><div id="savedList"></div></div>
+          <div class="card span-6"><h3>🏆 Trial achievements</h3><div id="trialList"></div></div>
+          <div class="card span-12">
+            <div class="sectionhead" style="margin-top:0">
+              <div><h3>🗺️ Your roadmap milestones</h3><p>Tick off tasks as you complete them.</p></div>
+              <button class="btn ghost small" onclick="resetProgress()">Reset progress</button>
+            </div>
+            <div id="milestoneList"></div>
+          </div>
+        </div>
+        <div class="notice">Your data is stored in this browser using LocalStorage. It is not synced across devices or accounts. Avoid entering sensitive personal information.</div>
+      </section>
+
+      <footer class="notice" style="margin-top:35px">CAREERVERSE · Explore. Experience. Evolve. <br>Career suggestions and scores are illustrative guidance, not guarantees of admission, employment or salary.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const careers = [
+      { id: 'software', name: 'Software Developer', emoji: '💻', field: 'Technology', desc: 'Design, build and maintain digital products.', interests: ['Technology', 'Problem solving', 'Creating things'], skills: { Programming: 90, 'Problem solving': 85, Communication: 65, Creativity: 65, Research: 55 }, tasks: ['Break a feature request into smaller tasks', 'Debug a failing function', 'Explain your solution to your team'], routes: ['Computer Science degree', 'Self-learning + portfolio', 'Internship-first route'], steps: ['Learn one programming language and core fundamentals', 'Practice problem solving and version control', 'Build a responsive application and publish it', 'Apply for internships and contribute to projects'] },
+      { id: 'data', name: 'Data Scientist', emoji: '📊', field: 'Technology', desc: 'Turn data into insights, models and decisions.', interests: ['Technology', 'Problem solving', 'Research'], skills: { Programming: 75, 'Problem solving': 85, Communication: 65, Creativity: 55, Research: 90 }, tasks: ['Choose how to handle missing data', 'Explain an unexpected trend', 'Select a useful metric for a business question'], routes: ['Statistics / CS degree', 'Analytics-first route', 'Higher studies / specialization'], steps: ['Learn statistics, spreadsheets and Python', 'Practice SQL and data visualization', 'Complete an end-to-end analysis project', 'Explore machine learning and publish a portfolio'] },
+      { id: 'designer', name: 'UI/UX Designer', emoji: '🎨', field: 'Design', desc: 'Create useful, accessible and delightful experiences.', interests: ['Creativity', 'Technology', 'Helping people'], skills: { Programming: 45, 'Problem solving': 75, Communication: 80, Creativity: 95, Research: 80 }, tasks: ['Prioritize a confusing app screen', 'Choose a way to test a design idea', 'Respond to user feedback'], routes: ['Design degree', 'Portfolio-first route', 'Human-computer interaction studies'], steps: ['Learn design principles and accessibility', 'Practice user research and wireframing', 'Create prototypes and test with users', 'Publish case studies in a design portfolio'] },
+      { id: 'doctor', name: 'Doctor', emoji: '🩺', field: 'Healthcare', desc: 'Diagnose, treat and support patient wellbeing.', interests: ['Helping people', 'Research', 'Problem solving'], skills: { Programming: 20, 'Problem solving': 90, Communication: 90, Creativity: 50, Research: 75 }, tasks: ['Gather relevant patient information', 'Prioritize a safe next step', 'Communicate clearly and empathetically'], routes: ['Medical degree + licensing', 'Specialization after medical training', 'Research / public health route'], steps: ['Understand the required entrance and eligibility route', 'Complete accredited medical education', 'Undertake supervised clinical training', 'Meet licensing and specialization requirements'] },
+      { id: 'business', name: 'Product Manager', emoji: '🚀', field: 'Business', desc: 'Connect user needs, business goals and product teams.', interests: ['Creativity', 'Helping people', 'Problem solving'], skills: { Programming: 50, 'Problem solving': 85, Communication: 95, Creativity: 85, Research: 75 }, tasks: ['Prioritize competing feature requests', 'Define success for a new feature', 'Align a team around a product decision'], routes: ['Business / technology degree', 'Technical role → product transition', 'Internship + product portfolio'], steps: ['Study users, markets and product fundamentals', 'Practice prioritization and clear communication', 'Build a product case study', 'Seek product, business or analyst internships'] },
+      { id: 'cyber', name: 'Cybersecurity Analyst', emoji: '🛡️', field: 'Technology', desc: 'Protect systems, investigate threats and reduce risk.', interests: ['Technology', 'Problem solving', 'Research'], skills: { Programming: 75, 'Problem solving': 95, Communication: 60, Creativity: 60, Research: 85 }, tasks: ['Triage a suspicious login alert', 'Choose how to contain a security incident', 'Write a clear incident summary'], routes: ['Computer Science / IT degree', 'Certifications + lab portfolio', 'Networking / systems route'], steps: ['Learn networking, operating systems and security basics', 'Practice in legal cybersecurity labs', 'Study defensive monitoring and incident response', 'Build documented projects and pursue entry-level roles'] },
+      { id: 'engineer', name: 'Mechanical Engineer', emoji: '⚙️', field: 'Engineering', desc: 'Design, test and improve physical systems and machines.', interests: ['Creating things', 'Problem solving', 'Research'], skills: { Programming: 45, 'Problem solving': 90, Communication: 65, Creativity: 80, Research: 75 }, tasks: ['Choose a prototype material', 'Investigate a component failure', 'Balance performance and cost'], routes: ['Mechanical engineering degree', 'Mechatronics / robotics specialization', 'Design + manufacturing route'], steps: ['Build foundations in mathematics and mechanics', 'Learn CAD and engineering analysis tools', 'Complete a prototype or design project', 'Seek industry exposure and internships'] },
+      { id: 'writer', name: 'Content Strategist', emoji: '✍️', field: 'Media', desc: 'Shape stories and communication for audiences.', interests: ['Creativity', 'Helping people', 'Research'], skills: { Programming: 20, 'Problem solving': 65, Communication: 95, Creativity: 95, Research: 80 }, tasks: ['Choose the strongest story angle', 'Adapt a message for a new audience', 'Improve a weak content brief'], routes: ['Media / communication degree', 'Portfolio-first route', 'Marketing experience route'], steps: ['Practice writing for different audiences', 'Learn content strategy and basic analytics', 'Create a portfolio of published work', 'Explore internships in content and communications'] }
+    ];
+
+    const $ = id => document.getElementById(id);
+
+    let state = JSON.parse(localStorage.getItem('cvState') || '{"saved":[],"trials":[],"explored":[],"milestones":[],"road":[],"customCareers":[]}');
+    if (!state.customCareers) state.customCareers = [];
+
+    function persist() {
+      localStorage.setItem('cvState', JSON.stringify(state));
+      renderStats();
+    }
+
+    function toast(t) {
+      $('toast').textContent = t;
+      $('toast').style.display = 'block';
+      setTimeout(() => $('toast').style.display = 'none', 2300);
+    }
+
+    function go(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      $(page).classList.add('active');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === page));
+      $('crumb').textContent = ({ home: 'Overview', trial: 'Career Trial Room', simulator: 'Career Simulator', pathways: 'Future Career Pathways', skills: 'Skill Gap Analysis', roadmap: 'Smart Roadmap', saved: 'Saved & Progress' })[page];
+      if (page === 'saved') renderSaved();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.nav button').forEach(b => b.onclick = () => go(b.dataset.page));
+
+    function saveCareer(id) {
+      if (!state.saved.includes(id)) {
+        state.saved.push(id);
+        persist();
+        toast('Career added to your saved list ♡');
+      } else {
+        state.saved = state.saved.filter(x => x !== id);
+        persist();
+        toast('Career removed from saved list');
+      }
+      renderCareerCards();
+    }
+
+    function careerCard(c, extra = '') {
+      return `<div class="card span-4 career-card"><div class="emoji">${c.emoji}</div><span class="tag">${c.field}</span><h3>${c.name}</h3><p class="muted">${c.desc}</p><div class="actions"><button class="btn small" onclick="startTrial('${c.id}')">Try this career</button><button class="btn ghost small" onclick="saveCareer('${c.id}')">${state.saved.includes(c.id) ? '♥ Saved' : '♡ Save'}</button></div></div>`;
+    }
+
+    function renderCareerCards() {
+      $('homeCareers').innerHTML = careers.slice(0, 3).map(c => careerCard(c)).join('');
+      $('trialCards').innerHTML = careers.map(c => careerCard(c)).join('');
+    }
+
+    function renderStats() {
+      let ex = state.explored.length;
+      $('statExplored').textContent = ex;
+      $('statTrials').textContent = state.trials.length;
+      $('statSaved').textContent = state.saved.length;
+      $('statProgress').textContent = (state.road.length ? Math.round(state.milestones.filter(x => x.done).length / state.road.length * 100) : 0) + '%';
+      $('sideCount').textContent = state.saved.length + ' careers saved';
+    }
+
+    function fillSelect(id) {
+      $(id).innerHTML = careers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+    }
+
+    /* INFINITE / DYNAMIC CAREER GENERATOR LOGIC */
+    const extraTemplates = [
+      { name: 'Robotics Engineer', emoji: '🤖', field: 'Engineering', interests: ['Technology', 'Creating things', 'Problem solving'] },
+      { name: 'UX Researcher', emoji: '🔎', field: 'Design', interests: ['Research', 'Helping people', 'Problem solving'] },
+      { name: 'Climate Policy Analyst', emoji: '🌱', field: 'Science & Research', interests: ['Research', 'Helping people', 'Problem solving'] },
+      { name: 'Game Designer', emoji: '🕹️', field: 'Design', interests: ['Creativity', 'Creating things', 'Technology'] },
+      { name: 'Biomedical Engineer', emoji: '🧬', field: 'Healthcare', interests: ['Research', 'Creating things', 'Helping people'] },
+      { name: 'Financial Analyst', emoji: '📈', field: 'Finance & Law', interests: ['Problem solving', 'Research', 'Technology'] },
+      { name: 'Documentary Filmmaker', emoji: '🎬', field: 'Media', interests: ['Creativity', 'Research', 'Helping people'] },
+      { name: 'Cloud Architect', emoji: '☁️', field: 'Technology', interests: ['Technology', 'Problem solving', 'Creating things'] }
+    ];
+
+    function slugifyId(text) {
+      return text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function buildDynamicCareer(name, field = 'Technology', preset = null) {
+      const cleanName = name.trim();
+      const id = slugifyId(cleanName);
+      const interests = preset?.interests || ['Problem solving', 'Creativity', 'Research'];
+      const emoji = preset?.emoji || '✨';
+
+      return {
+        id,
+        name: cleanName,
+        emoji,
+        field,
+        desc: `Explore real-world workflows, core skills, and pathways for a ${cleanName}.`,
+        interests,
+        skills: {
+          Programming: field === 'Technology' ? 80 : 35,
+          'Problem solving': 85,
+          Communication: 80,
+          Creativity: field === 'Design' || field === 'Media' ? 90 : 70,
+          Research: 80
+        },
+        tasks: [
+          `Prioritize the top goal for a ${cleanName} project`,
+          `Resolve an unexpected roadblock as a ${cleanName}`,
+          `Share a clear recommendation with stakeholders as a ${cleanName}`
+        ],
+        routes: [
+          `Relevant degree / foundational study in ${field}`,
+          'Self-paced learning + hands-on portfolio',
+          'Project / internship-first entry route'
+        ],
+        steps: [
+          `Learn core concepts and terminology for ${cleanName}`,
+          `Complete guided exercises and build foundational habits`,
+          `Create 1–2 portfolio artifacts or case studies as a ${cleanName}`,
+          `Seek internships, mentorship, or entry-level opportunities`
+        ]
+      };
+    }
+
+    function registerCareer(roleObj) {
+      careers.push(roleObj);
+      state.customCareers.push(roleObj);
+      persist();
+      renderCareerCards();
+      ['pathCareer', 'skillCareer', 'roadCareer'].forEach(fillSelect);
+    }
+
+    function addCustomProfession() {
+      const input = $('customRoleTitle');
+      const title = input ? input.value.trim() : '';
+      if (!title) {
+        toast('Enter a profession name first');
+        return;
+      }
+      const field = $('customRoleField') ? $('customRoleField').value : 'Technology';
+      const role = buildDynamicCareer(title, field);
+      registerCareer(role);
+      input.value = '';
+      toast(`Added "${role.name}" to CareerVerse!`);
+    }
+
+    function generateRandomProfession() {
+      const pick = extraTemplates[Math.floor(Math.random() * extraTemplates.length)];
+      const role = buildDynamicCareer(pick.name, pick.field, pick);
+      registerCareer(role);
+      toast(`Generated ${role.emoji} ${role.name}!`);
+    }
+
+    function hydrateCustomCareers() {
+      state.customCareers.forEach(savedRole => {
+        if (!careers.some(c => c.id === savedRole.id)) {
+          careers.push(savedRole);
+        }
+      });
+    }
+
+    /* TRIAL ROOM SIMULATION */
+    let trialNow = null, taskIndex = 0, trialScore = 0;
+
+    function startTrial(id) {
+      trialNow = careers.find(c => c.id === id);
+      taskIndex = 0;
+      trialScore = 0;
+      if (!state.explored.includes(id)) state.explored.push(id);
+      persist();
+      go('trial');
+      showTask();
+    }
+
+    const options = [
+      ['Split the task into smaller parts and inspect the error', 'Change random code until it works', 'Ignore the issue and move on'],
+      ['Check the evidence, reproduce the issue and test a fix', 'Assume the newest change caused it', 'Delete the feature immediately'],
+      ['Explain the impact, solution and remaining risks clearly', 'Use technical jargon only', 'Avoid giving an update']
+    ];
+
+    function showTask() {
+      let c = trialNow;
+      if (!c) return;
+      let task = c.tasks[taskIndex];
+      let opts = options[taskIndex % 3];
+      $('trialStage').style.display = 'block';
+      $('trialStage').innerHTML = `<div class="eyebrow">LIVE CAREER CHALLENGE · ${taskIndex + 1} OF 3</div><h2>${c.emoji} ${c.name}</h2><p class="sub">Scenario ${taskIndex + 1}: ${task}</p><div class="result"><h3>Your situation</h3><p>${['A project is under pressure and you need to decide your next move.', 'You discover an unexpected issue just before a deadline.', 'A teammate or stakeholder needs an update from you.'][taskIndex]}</p></div><h3 style="margin:18px 0 8px">What would you do?</h3>${opts.map((o, i) => `<button class="trial-option" onclick="answerTrial(${i})">${['A', 'B', 'C'][i]}. ${o}</button>`).join('')}<div class="muted" style="margin-top:10px">This is a learning simulation, not a professional competency assessment.</div>`;
+      $('trialStage').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function answerTrial(i) {
+      trialScore += i === 0 ? 1 : 0;
+      taskIndex++;
+      if (taskIndex < 3) {
+        showTask();
+      } else {
+        let id = trialNow.id;
+        state.trials = state.trials.filter(x => x.id !== id);
+        state.trials.push({ id, score: trialScore, date: new Date().toLocaleDateString() });
+        persist();
+        $('trialStage').innerHTML = `<div class="eyebrow">CHALLENGE COMPLETE</div><h2>Experience unlocked! ✨</h2><div class="stat">${trialScore}/3</div><p class="sub">You explored ${trialNow.name}. Your choices suggest areas to reflect on and develop — they don't determine whether you can succeed in this career.</p><div class="result"><h3>Reflection prompt</h3><p>Which part of this challenge felt most interesting? Which part would you like to learn more about?</p></div><div class="actions"><button class="btn" onclick="startTrial('${id}')">Try again</button><button class="btn secondary" onclick="go('pathways')">Explore pathways</button></div>`;
+        toast('Career trial completed! Achievement unlocked 🏆');
+      }
+    }
+
+    /* CAREER SIMULATOR */
+    const interests = ['Technology', 'Creativity', 'Helping people', 'Problem solving', 'Research', 'Creating things'];
+    let chosen = [];
+
+    function drawInterests() {
+      $('interestChoices').innerHTML = interests.map(x => `<button class="choice ${chosen.includes(x) ? 'selected' : ''}" onclick="toggleInterest('${x}')">${x}</button>`).join('');
+    }
+
+    function toggleInterest(x) {
+      if (chosen.includes(x)) chosen = chosen.filter(y => y !== x);
+      else if (chosen.length < 3) chosen.push(x);
+      else toast('Choose up to 3 interests');
+      drawInterests();
+    }
+
+    function simulate() {
+      if (!chosen.length) {
+        toast('Choose at least one interest first');
+        return;
+      }
+      let ranked = careers.map(c => ({ c, score: Math.round(chosen.reduce((s, i) => s + (c.interests.includes(i) ? 1 : 0), 0) / chosen.length * 75 + 25) })).sort((a, b) => b.score - a.score).slice(0, 4);
+      let name = $('simName').value.trim();
+      if (name) {
+        $('welcomeName').textContent = 'Hello, ' + name;
+        $('avatar').textContent = name[0].toUpperCase();
+      }
+      $('simResults').innerHTML = `<div class="eyebrow">YOUR CAREER UNIVERSE</div><h2>Possibilities worth exploring ✦</h2><p class="muted">Based on your selected interests: ${chosen.join(', ')}. These are exploratory matches, not predictions.</p>${ranked.map((r, i) => `<div style="margin-top:17px"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">${i + 1}. ${r.c.emoji} ${r.c.name}</b><span class="gradient" style="font-weight:700">${r.score}% match</span></div><div class="progress"><i style="width:${r.score}%"></i></div><p class="muted">${r.c.desc}</p><button class="btn ghost small" onclick="saveCareer('${r.c.id}')">♡ Save career</button> <button class="btn ghost small" onclick="startTrial('${r.c.id}')">Try it</button></div>`).join('')}<div class="notice">Match scores are generated from a simple interest-overlap formula for this demo. Add more assessment data and validated research before using this for real guidance.</div>`;
+      ranked.forEach(r => { if (!state.explored.includes(r.c.id)) state.explored.push(r.c.id); });
+      persist();
+    }
+
+    /* PATHWAYS */
+    let route = 'Degree route';
+
+    function drawRoutes() {
+      $('routeChoices').innerHTML = ['Degree route', 'Self-learning route', 'Higher studies', 'Career switch'].map(x => `<button class="choice ${route === x ? 'selected' : ''}" onclick="route='${x}';drawRoutes()">${x}</button>`).join('');
+    }
+
+    function buildPath() {
+      let c = careers.find(x => x.id === $('pathCareer').value);
+      let lists = {
+        'Degree route': ['Build academic foundations and complete a relevant qualification', 'Choose electives and complete practical projects', 'Apply for internships and entry-level opportunities'],
+        'Self-learning route': ['Follow a structured curriculum using credible resources', 'Build two or three demonstrable portfolio projects', 'Seek feedback, contribute and apply for suitable roles'],
+        'Higher studies': ['Research eligible programs and admission requirements', 'Build academic, project and research experience', 'Apply to suitable programs and plan finances'],
+        'Career switch': ['Map transferable skills from your current field', 'Learn the missing foundations through focused projects', 'Build evidence of ability and seek transition opportunities']
+      };
+      $('pathResult').innerHTML = `<div class="result"><h3>${c.emoji} ${c.name} · ${route}</h3><p>A sample route you can adapt to your qualifications and location.</p><div class="timeline">${lists[route].map((x, i) => `<div class="step"><b>Stage ${i + 1}</b><p>${x}</p></div>`).join('')}</div><button class="btn small" onclick="go('roadmap');$('roadCareer').value='${c.id}';makeRoadmap()">Turn this into a roadmap →</button></div>`;
+      if (!state.explored.includes(c.id)) state.explored.push(c.id);
+      persist();
+    }
+
+    /* SKILL GAP ANALYSIS */
+    let skillNames = ['Programming', 'Problem solving', 'Communication', 'Creativity', 'Research'];
+
+    function drawSkillInputs() {
+      $('skillInputs').innerHTML = skillNames.map(s => `<div class="field"><label>${s}: <b id="val${s.replaceAll(' ', '')}">3</b>/5</label><input type="range" min="1" max="5" value="3" oninput="$('val${s.replaceAll(' ', '')}').textContent=this.value" id="in${s.replaceAll(' ', '')}" style="width:100%;accent-color:#9b7bff"></div>`).join('');
+    }
+
+    function analyseSkills() {
+      let c = careers.find(x => x.id === $('skillCareer').value);
+      let gaps = skillNames.map(s => ({ s, have: +$('in' + s.replaceAll(' ', '')).value * 20, need: c.skills[s], gap: c.skills[s] - (+$('in' + s.replaceAll(' ', '')).value * 20) }));
+      $('skillResult').innerHTML = `<div class="eyebrow">YOUR SKILL SNAPSHOT</div><h2>${c.emoji} ${c.name}</h2><p class="muted">Compare your self-rated confidence with illustrative skill requirements.</p>${gaps.map(g => `<div class="barrow"><span>${g.s}</span><div class="bar"><i style="width:${g.have}%"></i></div><b>${g.have}%</b></div><div class="muted" style="margin:-5px 0 10px 120px">Career reference: ${g.need}% · ${g.gap > 20 ? 'Growth opportunity' : g.gap > 0 ? 'Keep developing' : 'Current strength'}</div>`).join('')}<div class="result"><h3>Suggested focus areas</h3><p>${gaps.filter(g => g.gap > 0).sort((a, b) => b.gap - a.gap).slice(0, 3).map(g => g.s).join(', ') || 'Keep strengthening your existing skills'} — start with small practice tasks and track your progress.</p><button class="btn small" onclick="go('roadmap');$('roadCareer').value='${c.id}';makeRoadmap()">Build my learning roadmap →</button></div><div class="notice">Your ratings are self-assessments. The reference levels are illustrative examples, not official industry standards.</div>`;
+    }
+
+    /* SMART ROADMAP */
+    function makeRoadmap() {
+      let c = careers.find(x => x.id === $('roadCareer').value);
+      state.road = c.steps.map((s, i) => ({ id: c.id + '-' + i, career: c.id, text: s, done: state.milestones.some(m => m.id === c.id + '-' + i && m.done) }));
+      state.milestones = state.road.map(x => ({ id: x.id, text: x.text, done: x.done }));
+      persist();
+      $('roadResult').innerHTML = `<div class="result"><div class="eyebrow">YOUR PERSONAL STARTER PLAN</div><h2>${c.emoji} ${c.name}</h2><p>Suggested pace: ${$('roadHours').value} per week. Adjust this plan to your current schedule.</p><div class="timeline">${state.road.map((s, i) => `<div class="step"><b>Milestone ${i + 1}</b><p>${s.text}</p></div>`).join('')}</div><button class="btn small" onclick="go('saved')">Track my milestones →</button></div>`;
+    }
+
+    /* SAVED & PROGRESS */
+    function renderSaved() {
+      $('savedCount').textContent = state.saved.length;
+      $('trialCount').textContent = state.trials.length;
+      $('mileCount').textContent = state.milestones.filter(x => x.done).length;
+      $('savedList').innerHTML = state.saved.length ? state.saved.map(id => { let c = careers.find(x => x.id === id); return `<div class="result"><b>${c.emoji} ${c.name}</b><p>${c.desc}</p><button class="btn ghost small" onclick="saveCareer('${id}');renderSaved()">Remove</button></div>`; }).join('') : '<div class="empty">No saved careers yet. Explore and save one!</div>';
+      $('trialList').innerHTML = state.trials.length ? state.trials.map(t => { let c = careers.find(x => x.id === t.id); return `<div class="result"><b>${c.emoji} ${c.name}</b><p>Completed ${t.date} · Challenge score ${t.score}/3</p></div>`; }).join('') : '<div class="empty">Your completed trials will appear here.</div>';
+      $('milestoneList').innerHTML = state.milestones.length ? state.milestones.map(m => `<label style="display:flex;gap:10px;align-items:flex-start;padding:12px;border-bottom:1px solid var(--line);font-size:12px"><input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone('${m.id}',this.checked)" style="accent-color:#65ded9;margin-top:2px"><span style="${m.done ? 'text-decoration:line-through;color:#77809f' : ''}">${m.text}</span></label>`).join('') : '<div class="empty">Generate a Smart Roadmap to add your first milestones.</div>';
+    }
+
+    function toggleMilestone(id, done) {
+      let m = state.milestones.find(x => x.id === id);
+      if (m) m.done = done;
+      persist();
+      renderSaved();
+    }
+
+    function resetProgress() {
+      if (confirm('Reset saved careers, trials and roadmap progress on this device?')) {
+        state = { saved: [], trials: [], explored: [], milestones: [], road: [], customCareers: [] };
+        persist();
+        renderSaved();
+        toast('Progress reset');
+      }
+    }
+
+    /* INIT */
+    function init() {
+      hydrateCustomCareers();
+      renderCareerCards();
+      drawInterests();
+      drawRoutes();
+      drawSkillInputs();
+      ['pathCareer', 'skillCareer', 'roadCareer'].forEach(fillSelect);
+      renderStats();
+    }
+
+    init();
+  </script>
+</body>
+</html>
